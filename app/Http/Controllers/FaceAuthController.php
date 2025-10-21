@@ -19,7 +19,7 @@ class FaceAuthController extends Controller
         return response()->json([
             ['id' => 0, 'dni' => '', 'foto' => url('images/usero.jpg')],
             ['id' => 1, 'dni' => '', 'foto' => url('images/user1.jpg')],
-            ['id' => 2, 'dni' => '', 'foto' => url('images/user2.jpg')],
+            ['id' => 2, 'dni' => '', 'foto' => url('images/user2.jpg'), 'curso' => ''],
             ['id' => 3, 'dni' => '', 'foto' => url('images/user3.jpg')],
             ['id' => 4, 'dni' => '', 'foto' => url('images/user4.jpg')],
             ['id' => 5, 'dni' => '', 'foto' => url('images/user5.jpg')],
@@ -50,18 +50,28 @@ class FaceAuthController extends Controller
             $email = $request->input('email');
             $nombre = $request->input('nombre');
     
-            // Crear o buscar usuario
-            $usuario = User::firstOrCreate(
-                ['email' => $email],
-                ['name' => $nombre, 'password' => Hash::make('123456')]
-            );
+            // Traer datos desde UserController
+            $userController = new UserController();
+            $userData = $userController->getUserByEmail($email);
     
-            // Si no tiene curso, asignar uno aleatorio (1ro a 5to)
-            if (!$usuario->curso) {
-                $usuario->curso = ['1ro', '2do', '3ro', '4to', '5to'][rand(0, 4)];
+            if (!$userData) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Usuario no encontrado en la lista de UserController'
+                ]);
             }
     
-            // Si no tiene mesa, asignar una entre 1 y 3
+            // Crear o buscar usuario en la base de datos con los datos correctos
+            $usuario = User::firstOrCreate(
+                ['email' => $email],
+                [
+                    'name' => $userData['nombre'],
+                    'password' => Hash::make('123456'),
+                    'curso' => $userData['curso'], // 👈 ahora se guarda correctamente
+                ]
+            );
+    
+            // Si no tiene mesa, asignarle una entre 1 y 3
             if (!$usuario->mesa) {
                 $usuario->mesa = rand(1, 3);
             }
@@ -84,6 +94,8 @@ class FaceAuthController extends Controller
             ]);
         }
     }
+    
+
     
 }
 

@@ -81,6 +81,30 @@
         </div>
     </div>
 
+    <!-- Toast de confirmación de voto -->
+    @if(session('success'))
+        <div id="voteToast" class="toast align-items-center text-white bg-primary border-0 position-fixed bottom-0 end-0 m-3" role="alert" aria-live="assertive" aria-atomic="true" style="z-index: 1050;">
+            <div class="d-flex">
+                <div class="toast-body">
+                    {{ session('success') }}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var toastEl = document.getElementById('voteToast');
+                var toast = new bootstrap.Toast(toastEl, { delay: 2500 });
+                toast.show();
+
+                setTimeout(() => {
+                    window.location.href = '/'; // redirige después del toast
+                }, 2500);
+            });
+        </script>
+    @endif
+
     <!-- Footer -->
     <footer class="text-center">
         <p>&copy; 2025 Sistema de Votación | Desarrollado por tu equipo</p>
@@ -90,3 +114,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

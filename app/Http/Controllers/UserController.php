@@ -176,4 +176,5 @@ class UserController extends Controller
             return response()->json(['error' => 'Usuario no encontrado'], 404);
         }
     }
+    
 }

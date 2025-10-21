@@ -60,28 +60,59 @@
 
     <form id="formVoto" action="{{ route('votar.guardar') }}" method="POST">
       @csrf
-      @php
-      $candidatosPorCurso = [
-          '1ro' => ['Partido Aventura', 'Movimiento Joven', 'Frente Futuro'],
-          '2do' => ['Alianza Saber', 'Partido Avance', 'Nuevo Horizonte'],
-          '3ro' => ['Frente Unidad', 'Partido Innovación', 'Cultura y Cambio'],
-          '4to' => ['Revolución Verde', 'Fuerza Estudiantil', 'Progreso'],
-          '5to' => ['Líderes del Mañana', 'Alianza Evolución', 'Renovación Total'],
-      ];
 
-      $curso = Auth::user()->curso ?? '1ro';
-      $candidatos = $candidatosPorCurso[$curso] ?? $candidatosPorCurso['1ro'];
-      @endphp
+<div class="boleta">
+    @php
+        $candidatosPorCurso = [
+            '1ro' => [
+                ['nombre' => 'Partido Aventura', 'numero' => '101', 'color' => '#8a2be2', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Tipos_de_verde.png'],
+                ['nombre' => 'Movimiento Joven', 'numero' => '102', 'color' => '#ff7f50', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Shades_of_orange.svg'],
+                ['nombre' => 'Frente Futuro', 'numero' => '103', 'color' => '#00bfff', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/5/52/Tipos_de_azules.png']
+            ],
+            '2do' => [
+                ['nombre' => 'Alianza Saber', 'numero' => '201', 'color' => '#8a2be2', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Tipos_de_verde.png'],
+                ['nombre' => 'Partido Avance', 'numero' => '202', 'color' => '#ff7f50', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Shades_of_orange.svg'],
+                ['nombre' => 'Nuevo Horizonte', 'numero' => '203', 'color' => '#00bfff', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/5/52/Tipos_de_azules.png']
+            ],
+            '3ro' => [
+                ['nombre' => 'Frente Unidad', 'numero' => '301', 'color' => '#8a2be2', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Tipos_de_verde.png'],
+                ['nombre' => 'Partido Innovación', 'numero' => '302', 'color' => '#ff7f50', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Shades_of_orange.svg'],
+                ['nombre' => 'Cultura y Cambio', 'numero' => '303', 'color' => '#00bfff', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/5/52/Tipos_de_azules.png']
+            ],
+            '4to' => [
+                ['nombre' => 'Revolución Verde', 'numero' => '401', 'color' => '#8a2be2', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Tipos_de_verde.png'],
+                ['nombre' => 'Fuerza Estudiantil', 'numero' => '402', 'color' => '#ff7f50', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Shades_of_orange.svg'],
+                ['nombre' => 'Progreso', 'numero' => '403', 'color' => '#00bfff', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/5/52/Tipos_de_azules.png']
+            ],
+            '5to' => [
+                ['nombre' => 'Líderes del Mañana', 'numero' => '501', 'color' => '#8a2be2', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Violet_Purple_Color.svg/1200px-Violet_Purple_Color.svg.png'],
+                ['nombre' => 'Alianza Evolución', 'numero' => '502', 'color' => '#ff7f50', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/d/db/Shades_of_orange.svg'],
+                ['nombre' => 'Renovación Total', 'numero' => '503', 'color' => '#00bfff', 'logo' => 'https://upload.wikimedia.org/wikipedia/commons/5/52/Tipos_de_azules.png']
+            ],
+        ];
 
-      <div class="boleta">
-        @foreach($candidatos as $partido)
-          <label class="candidato @if($yaVoto) disabled @endif">
-            <input type="radio" name="candidato" value="{{ $partido }}" required @if($yaVoto) disabled @endif>
-            <strong>{{ $partido }}</strong>
-            <div><img src="https://via.placeholder.com/100x80" alt="Logo"></div>
-          </label>
-        @endforeach
-      </div>
+        $curso = Auth::user()->curso ?? '1ro';
+        $candidatos = $candidatosPorCurso[$curso] ?? $candidatosPorCurso['1ro'];
+    @endphp
+
+    @foreach($candidatos as $candidato)
+        <label class="candidato @if($yaVoto) disabled @endif" style="border-color: {{ $candidato['color'] }}">
+            <input type="radio" name="candidato" value="{{ $candidato['nombre'] }}" required @if($yaVoto) disabled @endif>
+            <strong>{{ $candidato['nombre'] }}</strong>
+            <p>Número: {{ $candidato['numero'] }}</p>
+            <div><img src="{{ $candidato['logo'] }}" alt="Logo {{ $candidato['nombre'] }}" style="max-width:100px;"></div>
+        </label>
+    @endforeach
+
+    <!-- Voto en blanco -->
+    <label class="candidato @if($yaVoto) disabled @endif" style="border-color: #cccccc">
+        <input type="radio" name="candidato" value="Voto en blanco" required @if($yaVoto) disabled @endif>
+        <strong>Voto en blanco</strong>
+        <p>Número: 0</p>
+        <div><img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Blancos.png" alt="Voto en blanco" style="max-width:100px;"></div>
+    </label>
+</div>
+
 
       <button type="submit" class="btn btn-primary w-100 mt-4" @if($yaVoto) disabled @endif>
         Confirmar voto

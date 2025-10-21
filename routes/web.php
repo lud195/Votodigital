@@ -7,6 +7,7 @@ use App\Http\Controllers\UserApiController;
 use App\Http\Controllers\PerfilController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\VotoController;
+use App\Http\Controllers\EstadisticasController;
 
 
 // Página de bienvenida
@@ -40,6 +41,9 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/votar', [VotoController::class, 'guardar'])->name('votar.guardar');
 });
 
+
+Route::get('/estadisticas', [EstadisticasController::class, 'index']);
+Route::get('/estadisticas', [App\Http\Controllers\EstadisticasController::class, 'index']);
 
 
 });

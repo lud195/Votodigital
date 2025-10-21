@@ -258,7 +258,10 @@
   <div class="hero">
     <h1>Bienvenido al Sistema de Votación Digital</h1>
     <p>Vota de manera segura, rápida y confiable desde cualquier dispositivo. Este sistema es oficial del Estado de Misiones.</p>
-    <a href="/votar" class="btn-hero">Empezar a Votar</a>
+    
+    <!-- Botón de votar habilitado según fecha/hora -->
+    <a id="btn-votar" href="/votar" class="btn-hero">Empezar a Votar</a>
+    <p id="mensaje-votar" style="margin-top: 10px; color: #dc3545;"></p>
   </div>
 
   <!-- SECCIÓN DE USUARIO -->
@@ -330,6 +333,7 @@
     <p><a href="#">Política de privacidad</a> | <a href="#">Términos y condiciones</a></p>
   </footer>
 
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     // Menú usuario
@@ -345,7 +349,37 @@
     chatbotBtn.addEventListener('click', () =>
       chatbotCard.style.display = chatbotCard.style.display === 'block' ? 'none' : 'block'
     );
+
+    // Botón votar habilitado según fecha/hora
+    const inicio = new Date("2025-10-18T09:00:00"); // fecha y hora de inicio
+    const fin = new Date("2025-10-20T20:00:00");    // fecha y hora de fin
+    const btn = document.getElementById("btn-votar");
+    const mensaje = document.getElementById("mensaje-votar");
+
+    function actualizarBoton() {
+        const ahora = new Date();
+        if (ahora < inicio) {
+            btn.style.pointerEvents = "none";
+            btn.style.opacity = 0.5;
+            btn.textContent = "Votación cerrada";
+            mensaje.textContent = "La votación se habilitará el " + inicio.toLocaleString();
+        } else if (ahora > fin) {
+            btn.style.pointerEvents = "none";
+            btn.style.opacity = 0.5;
+            btn.textContent = "Votación cerrada";
+            mensaje.textContent = "La votación finalizó el " + fin.toLocaleString();
+        } else {
+            btn.style.pointerEvents = "auto";
+            btn.style.opacity = 1;
+            btn.textContent = "Empezar a Votar";
+            mensaje.textContent = "";
+        }
+    }
+
+    actualizarBoton();
+    setInterval(actualizarBoton, 60000); // chequea cada minuto
   </script>
 
+</body>
 </body>
 </html>

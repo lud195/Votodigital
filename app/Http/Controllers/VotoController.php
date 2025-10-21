@@ -23,7 +23,7 @@ class VotoController extends Controller
         $user = Auth::user();
     
         if ($user->ha_votado) {
-            return redirect()->route('inicio')->with('error', 'Ya has emitido tu voto.');
+            return redirect('/')->with('error', 'Ya has emitido tu voto.');
         }
     
         $request->validate([
@@ -39,12 +39,10 @@ class VotoController extends Controller
         $user->ha_votado = true;
         $user->save();
     
-        // 🔹 Redirige primero
-        return redirect()->route('inicio')->with('success', 'Tu voto fue registrado correctamente. Gracias por participar.');
-    
-        // 🔹 Opcional: cerrar sesión desde otra acción
-        // Auth::logout();
+        return redirect('/')->with('success', '✅ Tu voto fue registrado correctamente. Gracias por participar.');
+
     }
+    
     
     
 }

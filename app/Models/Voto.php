@@ -9,8 +9,9 @@ class Voto extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nombre_candidato', 'partido_candidato'];
+    public $timestamps = false;
 
+    protected $fillable = ['user_id', 'nombre_candidato', 'partido_candidato'];
 }
 
 

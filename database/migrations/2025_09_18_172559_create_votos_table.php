@@ -9,9 +9,12 @@ return new class extends Migration {
     {
         Schema::create('votos', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('user_id')->nullable(); // columna para relacionar usuario
             $table->string('nombre_candidato');
             $table->string('partido_candidato');
-            $table->timestamps();
+
+            // clave foránea opcional
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 
@@ -20,3 +23,4 @@ return new class extends Migration {
         Schema::dropIfExists('votos');
     }
 };
+
